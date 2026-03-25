@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-slate-50 text-slate-900 antialiased font-sans;
+    }
+    
+    * {
+        @apply border-slate-200;
+    }
+}
+
+@layer components {
+    /* Primary Button */
+    .btn-primary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-xl 
+               bg-gradient-to-r from-primary-600 to-primary-500 text-white shadow-md shadow-primary-500/25
+               hover:from-primary-700 hover:to-primary-600 hover:shadow-lg hover:shadow-primary-500/30
+               focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2
+               active:scale-[0.98] transition-all duration-200;
+    }
+
+    /* Secondary Button */
+    .btn-secondary {
+        @apply inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-xl
+               bg-white text-slate-700 border border-slate-200 shadow-sm
+               hover:bg-slate-50 hover:border-slate-300 hover:shadow
+               focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2
+               active:scale-[0.98] transition-all duration-200;
+    }
+
+    /* Ghost Button */
+    .btn-ghost {
+        @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-lg
+               text-slate-600 hover:text-slate-900 hover:bg-slate-100
+               focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2
+               transition-colors duration-200;
+    }
+
+    /* Card Component */
+    .card {
+        @apply bg-white rounded-2xl border border-slate-200 shadow-card;
+    }
+
+    /* Elevated Card */
+    .card-elevated {
+        @apply bg-white rounded-2xl border border-slate-100 shadow-elevated;
+    }
+
+    /* Input Field */
+    .input-field {
+        @apply w-full px-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl
+               placeholder:text-slate-400 font-medium
+               focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 focus:bg-white
+               transition-all duration-200 shadow-inner;
+    }
+
+    /* Badge */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+    }
+
+    .badge-primary {
+        @apply badge bg-primary-50 text-primary-700 border border-primary-100;
+    }
+
+    .badge-secondary {
+        @apply badge bg-slate-100 text-slate-700 border border-slate-200;
+    }
+
+    .badge-success {
+        @apply badge bg-emerald-50 text-emerald-700 border border-emerald-100;
+    }
+
+    /* Table Header Cell */
+    .th-cell {
+        @apply px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-wider;
+    }
+
+    /* Table Body Cell */
+    .td-cell {
+        @apply px-6 py-4 text-sm text-slate-600;
+    }
+
+    /* Avatar */
+    .avatar {
+        @apply inline-flex items-center justify-center rounded-full font-bold text-sm;
+    }
+
+    .avatar-sm {
+        @apply h-8 w-8 text-xs;
+    }
+
+    .avatar-md {
+        @apply h-10 w-10 text-sm;
+    }
+
+    .avatar-lg {
+        @apply h-12 w-12 text-base;
+    }
+
+    /* Skeleton Loading */
+    .skeleton {
+        @apply animate-pulse bg-slate-200 rounded;
+    }
+
+    /* Divider */
+    .divider {
+        @apply h-px bg-slate-100;
+    }
+}
+
+@layer utilities {
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-indigo-600;
+    }
+    
+    .bg-grid-pattern {
+        background-image: radial-gradient(circle, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        background-size: 20px 20px;
+    }
+    
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: #cbd5e1 transparent;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background-color: #cbd5e1;
+        border-radius: 3px;
+    }
+}
+
+/* Custom scrollbar for the entire app */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+html::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+html::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+html::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
